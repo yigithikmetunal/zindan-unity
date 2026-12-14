@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "clocks": [
+    {
+      "id": "clock_dragon_awakening",
+      "name": "Ejderha’nın Uyanışı",
+      "description": "Dinlendiğinde veya başarısız zarlarda ilerler. Dolduğunda Kızıl Alev Dalgası vurur (-8 Can).",
+      "totalSegments": 8,
+      "initialSegments": 0,
+      "type": "THREAT",
+      "resetOnComplete": true,
+      "onCompleteEventId": "TRIGGER_DRAGON_AWAKENING_FLAME_WAVE",
+      "stageTriggers": [
+        {
+          "atSegments": 4,
+          "eventId": "ATMOSPHERE_STAGE_4_VIGNETTE",
+          "description": "Ekran kenarlarında hafif kızıl gölge başlar."
+        },
+        {
+          "atSegments": 6,
+          "eventId": "TRIGGER_APPRENTICE_TAVERN_ECHO",
+          "description": "Çırak kurtarıldıysa handa belirir ve Tehdit Saati parlar."
+        },
+        {
+          "atSegments": 8,
+          "eventId": "TRIGGER_DRAGON_AWAKENING_FLAME_WAVE",
+          "description": "Kızıl Alev Dalgası vurur (-8 Can) ve saat sıfırlanır."
+        }
+      ]
+    },
+    {
+      "id": "clock_enemy_reinforcement",
+      "name": "Düşman Baskısı",
+      "description": "Çarpışma ve riskli aksiyonlardaki bedellerle dolar. Dolduğunda pusu/takviye hasarı (-7 Can) tetikler.",
+      "totalSegments": 4,
+      "initialSegments": 0,
+      "type": "THREAT",
+      "resetOnComplete": true,
+      "onCompleteEventId": "TRIGGER_ENEMY_REINFORCEMENT_AMBUSH",
+      "stageTriggers": [
+        {
+          "atSegments": 4,
+          "eventId": "TRIGGER_ENEMY_REINFORCEMENT_AMBUSH",
+          "description": "Pusu darbesi (-7 Can) ve aktif düşmana +8 Can."
+        }
+      ]
+    },
+    {
+      "id": "clock_ancient_weakness",
+      "name": "Kadim Zayıflık",
+      "description": "Keşif slotuna zar yerleştirerek ilerlet. Dolduğunda gizli zayıflık (+40 Altın, +45 TP, +2 kalıcı hasar) açılır.",
+      "totalSegments": 6,
+      "initialSegments": 0,
+      "type": "PROGRESS",
+      "resetOnComplete": true,
+      "onCompleteEventId": "TRIGGER_ANCIENT_WEAKNESS_REVEALED",
+      "stageTriggers": [
+        {
+          "atSegments": 6,
+          "eventId": "UNLOCK_VAELGOR_TRUTH_CONFRONTATION",
+          "description": "Kadim Zayıflık çözülür (+40 Altın, +45 TP, +2 hasar) ve Vaelgor yüzleşmesi açılır."
+        }
+      ]
+    }
+  ]
+}

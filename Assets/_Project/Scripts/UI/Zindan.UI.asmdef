@@ -1,0 +1,21 @@
+{
+  "name": "Zindan.UI",
+  "rootNamespace": "Zindan.UI",
+  "references": [
+    "Zindan.Core",
+    "Zindan.Data",
+    "Zindan.Platform",
+    "Zindan.Stage",
+    "Zindan.Audio",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

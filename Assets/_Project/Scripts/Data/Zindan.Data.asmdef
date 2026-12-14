@@ -1,0 +1,16 @@
+{
+  "name": "Zindan.Data",
+  "rootNamespace": "Zindan.Data",
+  "references": [
+    "Zindan.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

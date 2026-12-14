@@ -1,0 +1,27 @@
+{
+  "name": "Zindan.Editor",
+  "rootNamespace": "Zindan.Editor",
+  "references": [
+    "Zindan.Core",
+    "Zindan.Data",
+    "Zindan.Platform",
+    "Zindan.Stage",
+    "Zindan.Audio",
+    "Zindan.UI",
+    "UnityEngine.UI",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.2D.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

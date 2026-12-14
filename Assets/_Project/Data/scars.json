@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "maxScars": 3,
+  "recoveryHpRatio": 0.4,
+  "gameOverDropCount": 4,
+  "gameOverEventId": "TRIGGER_FOURTH_SCAR_GAME_OVER",
+  "scars": [
+    {
+      "id": "deep_burn",
+      "name": "Derin Yanık",
+      "description": "Ejderha koru veya savaş aleviyle dağlanmış geniş bir yara izi; acıya alışık bir öfke bırakır.",
+      "advantageText": "+3 Savaş Hasarı, +1 GÜÇ",
+      "disadvantageText": "-6 Maksimum Can, -1 KAR",
+      "statModifiers": {
+        "str": 1,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": -1
+      },
+      "maxHpDelta": -6,
+      "acBonus": 0,
+      "bonusDamage": 3,
+      "triggerTags": [
+        "ON_ZERO_HP_RECOVERY",
+        "DIALOGUE_RESPECT_BROKK",
+        "COMBAT_DAMAGE_BONUS"
+      ],
+      "reactiveChoiceIds": [
+        "mines_deep_burn_respect"
+      ]
+    },
+    {
+      "id": "cracked_ribs",
+      "name": "Çatlak Kaburga",
+      "description": "Tam kaynamamış kaburga kırığı nefesini daraltır ama her saldırıyı önceden okumayı öğretir.",
+      "advantageText": "+2 Zırh Sınıfı (ZS), +1 BİL",
+      "disadvantageText": "-1 DAY, -1 ÇEV",
+      "statModifiers": {
+        "str": 0,
+        "dex": -1,
+        "con": -1,
+        "int": 0,
+        "wis": 1,
+        "cha": 0
+      },
+      "maxHpDelta": 0,
+      "acBonus": 2,
+      "bonusDamage": 0,
+      "triggerTags": [
+        "ON_ZERO_HP_RECOVERY",
+        "COMBAT_ARMOR_CLASS_BONUS"
+      ],
+      "reactiveChoiceIds": []
+    },
+    {
+      "id": "paranoia",
+      "name": "Paranoya",
+      "description": "Ölümle burun buruna gelmek kimseye güvenememene yol açtı; ancak hiçbir tuzak ve pusu gözünden kaçmaz.",
+      "advantageText": "+2 BİL, +1 ZEK (Algı ve gizemlerde keskin üstünlük)",
+      "disadvantageText": "-2 KAR (İnsanlarla güven zorlaşır)",
+      "statModifiers": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 1,
+        "wis": 2,
+        "cha": -2
+      },
+      "maxHpDelta": 0,
+      "acBonus": 0,
+      "bonusDamage": 0,
+      "triggerTags": [
+        "ON_ZERO_HP_RECOVERY",
+        "DIALOGUE_NO_ROLL_ALARIC",
+        "WIS_PERCEPTION_EDGE"
+      ],
+      "reactiveChoiceIds": [
+        "intro_paranoia_alaric",
+        "tavern_press_alaric_paranoia"
+      ]
+    }
+  ]
+}

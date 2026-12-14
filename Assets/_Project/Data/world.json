@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.0.0",
+  "locations": [
+    {
+      "id": "tavern",
+      "name": "Altın Kadeh Hanı",
+      "subtitle": "Başlangıç, dinlenme ve tüccar",
+      "entryNodeId": "tavern_hub",
+      "controllingFactionId": "kingdom",
+      "dangerLabel": "Güvenli",
+      "mapCoords": {
+        "x": 18,
+        "y": 66
+      },
+      "connectedLocationIds": [
+        "forest",
+        "mines"
+      ]
+    },
+    {
+      "id": "forest",
+      "name": "Fısıldayan Orman",
+      "subtitle": "Kayıp kervan ve haydut geçidi",
+      "entryNodeId": "forest_entry",
+      "controllingFactionId": "kingdom",
+      "dangerLabel": "Orta Risk",
+      "mapCoords": {
+        "x": 37,
+        "y": 34
+      },
+      "connectedLocationIds": [
+        "tavern",
+        "tower"
+      ]
+    },
+    {
+      "id": "mines",
+      "name": "Demirçekiç Madenleri",
+      "subtitle": "Cüce ocağı ve derin tünel",
+      "entryNodeId": "mines_entry",
+      "controllingFactionId": "dwarves",
+      "dangerLabel": "Yüksek Risk",
+      "mapCoords": {
+        "x": 56,
+        "y": 72
+      },
+      "connectedLocationIds": [
+        "tavern",
+        "tower",
+        "lair"
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "Yıldızgözü Kulesi",
+      "subtitle": "Büyücü Konseyi ve rün arşivi",
+      "entryNodeId": "tower_entry",
+      "controllingFactionId": "mages",
+      "dangerLabel": "Yüksek Risk",
+      "mapCoords": {
+        "x": 68,
+        "y": 28
+      },
+      "connectedLocationIds": [
+        "forest",
+        "mines",
+        "lair"
+      ]
+    },
+    {
+      "id": "lair",
+      "name": "Kızıl Zindan",
+      "subtitle": "Külkanat Vaelgor’un Tahtı",
+      "entryNodeId": "lair_entry",
+      "controllingFactionId": "",
+      "dangerLabel": "Ölümcül (Final)",
+      "mapCoords": {
+        "x": 87,
+        "y": 50
+      },
+      "connectedLocationIds": [
+        "mines",
+        "tower"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "fromLocationId": "tavern",
+      "toLocationId": "forest"
+    },
+    {
+      "fromLocationId": "tavern",
+      "toLocationId": "mines"
+    },
+    {
+      "fromLocationId": "forest",
+      "toLocationId": "tower"
+    },
+    {
+      "fromLocationId": "mines",
+      "toLocationId": "tower"
+    },
+    {
+      "fromLocationId": "mines",
+      "toLocationId": "lair"
+    },
+    {
+      "fromLocationId": "tower",
+      "toLocationId": "lair"
+    }
+  ],
+  "factions": [
+    {
+      "id": "kingdom",
+      "name": "Halk & Krallık",
+      "title": "Sıradan halk ve muhafızlar",
+      "colorHex": "#C89B3C",
+      "highReputationThreshold": 3,
+      "lowReputationThreshold": -1,
+      "lowReputationD20Threshold": 16,
+      "dwarfRepairDiscountRate": 0,
+      "highPerkSummary": "Altın Kadeh Hanı’nda dinlenirken Ejderha’nın Uyanışı Tehdit Saatinin +1 ilerlemesini 1 kez engeller.",
+      "lowPenaltySummary": "Han ve Fısıldayan Orman’da d20 diyalog/keşif Tam Başarı eşiği 15+ yerine 16+ olur."
+    },
+    {
+      "id": "dwarves",
+      "name": "Cüce Loncası",
+      "title": "Demirçekiç ustaları",
+      "colorHex": "#D97706",
+      "highReputationThreshold": 3,
+      "lowReputationThreshold": -1,
+      "lowReputationD20Threshold": 16,
+      "dwarfRepairDiscountRate": 0.3,
+      "highPerkSummary": "Savaş başına 1 kez ekipman aşınma bedelini yok sayar ve tüm tamir maliyetlerinde %30 indirim sağlar.",
+      "lowPenaltySummary": "Demirçekiç Madenleri’nde d20 diyalog/keşif Tam Başarı eşiği 15+ yerine 16+ olur."
+    },
+    {
+      "id": "mages",
+      "name": "Büyücü Konseyi",
+      "title": "Yıldızgözü arkanistleri",
+      "colorHex": "#38BDF8",
+      "highReputationThreshold": 3,
+      "lowReputationThreshold": -1,
+      "lowReputationD20Threshold": 16,
+      "dwarfRepairDiscountRate": 0,
+      "highPerkSummary": "Her 3 turluk Öngörü Havuzu döngüsünde en düşük zarı 1 kez bedelsiz yeniden atma hakkı verir.",
+      "lowPenaltySummary": "Yıldızgözü Kulesi’nde d20 diyalog/keşif Tam Başarı eşiği 15+ yerine 16+ olur."
+    }
+  ],
+  "awakeningStages": [
+    {
+      "stage": 0,
+      "minSegments": 0,
+      "maxSegments": 0,
+      "title": "Derin Uyku",
+      "atmosphereEffect": "NONE",
+      "narrativeText": "Kızıl Zindan sessiz; ancak kuzey rüzgârı hafif bir kül kokusu taşıyor.",
+      "triggersApprenticeEcho": false,
+      "triggersThreatPulse": false
+    },
+    {
+      "stage": 2,
+      "minSegments": 1,
+      "maxSegments": 2,
+      "title": "İlk Kıpırtı",
+      "atmosphereEffect": "OBSIDIAN_CALM",
+      "narrativeText": "Zindan duvarlarında hafif sarsıntılar hissediliyor; ejderhanın nefesi yüzeye sızmaya başladı.",
+      "triggersApprenticeEcho": false,
+      "triggersThreatPulse": false
+    },
+    {
+      "stage": 4,
+      "minSegments": 3,
+      "maxSegments": 4,
+      "title": "Kızıl Gölge",
+      "atmosphereEffect": "SUBTLE_CRIMSON_VIGNETTE",
+      "narrativeText": "Gece bulutları pas kızılına büründü; üç fraksiyon arasındaki gerginlik kopma noktasına yaklaşıyor.",
+      "triggersApprenticeEcho": false,
+      "triggersThreatPulse": false
+    },
+    {
+      "stage": 6,
+      "minSegments": 5,
+      "maxSegments": 6,
+      "title": "Kor Uyanışı",
+      "atmosphereEffect": "EMBER_VIGNETTE_AND_CLOCK_PULSE",
+      "narrativeText": "Külkanat Vaelgor’un kükremesi vadide yankılanıyor; kurtarılan çırak varsa Altın Kadeh Hanı’na koşar.",
+      "triggersApprenticeEcho": true,
+      "triggersThreatPulse": true
+    },
+    {
+      "stage": 8,
+      "minSegments": 7,
+      "maxSegments": 8,
+      "title": "Kızıl Alev Dalgası",
+      "atmosphereEffect": "INTENSE_CRIMSON_ASH_VIGNETTE",
+      "narrativeText": "Vaelgor tamamen uyandı! Kızıl Zindan’dan yükselen alev dalgası diyarı kavuruyor.",
+      "triggersApprenticeEcho": true,
+      "triggersThreatPulse": true
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_caravan",
+      "title": "Fısıldayan Orman’ın Kaçak Çırağı",
+      "giver": "Yüzbaşı Alaric",
+      "description": "Ormana kaçan büyücü çırağını Varek’in haydutlarından kurtar ve yanmış konsey parşömenini ele geçir.",
+      "completedFlag": "forest_done",
+      "unlockedByFlag": ""
+    },
+    {
+      "id": "q_mines",
+      "title": "Başdemirci Brokk ve Kırık Mühür",
+      "giver": "Başdemirci Brokk",
+      "description": "Demirçekiç’in derin galerisini aç, kırılmış mühür taşının ardındaki sırrı çöz ve Brokk ile yüzleş.",
+      "completedFlag": "mines_done",
+      "unlockedByFlag": "heard_rumors"
+    },
+    {
+      "id": "q_tower",
+      "title": "Başarşivist Lyra’nın Yasak Arşivi",
+      "giver": "Başarşivist Lyra",
+      "description": "Yıldızgözü Kulesi’nde Kadim Zayıflık bilgisini ve Ejderha Mührü’nü al — Lyra’nın gerçek niyetine dikkat et.",
+      "completedFlag": "tower_done",
+      "unlockedByFlag": "heard_rumors"
+    },
+    {
+      "id": "q_dragon",
+      "title": "Kızıl Zindan’da Hesaplaşma: Külkanat Vaelgor",
+      "giver": "Diyar Konseyi",
+      "description": "Kızıl Zindan’a in ve Külkanat Vaelgor’un kaderini belirle: Kızıl Şafak, Sessiz Antlaşma ya da Küllerin Efendisi.",
+      "completedFlag": "game_ended",
+      "unlockedByFlag": "lair_unlocked"
+    }
+  ]
+}

@@ -1,0 +1,2840 @@
+{
+  "schemaVersion": "1.0.0",
+  "startNodeId": "tavern_intro",
+  "hubNodeId": "tavern_hub",
+  "npcs": [
+    {
+      "id": "npc_alaric",
+      "name": "Yüzbaşı Alaric",
+      "role": "Halk & Krallık Muhafız Komutanı",
+      "factionId": "kingdom",
+      "locationId": "tavern",
+      "goal": "Şehir halkını korumak ve Külkanat Vaelgor’u yeniden uyutmak.",
+      "hiddenAgenda": "Eski barış antlaşmasının ağır haraç ve kurban bedelini halktan gizliyor.",
+      "scarInteraction": {
+        "scarId": "paranoia",
+        "effectSummary": "Paranoya Kalıcı İzi varsa d20 atmadan gizli fermanı fark edip clue_alaric_tribute kanıtını alır."
+      },
+      "nodeIds": [
+        "tavern_intro",
+        "tavern_alaric_truth",
+        "tavern_hub"
+      ]
+    },
+    {
+      "id": "npc_brokk",
+      "name": "Başdemirci Brokk",
+      "role": "Demirçekiç Cüce Loncası Lideri",
+      "factionId": "dwarves",
+      "locationId": "mines",
+      "goal": "Ejderhayı öldürüp sönmüş cüce ocaklarını yeniden açmak.",
+      "hiddenAgenda": "Madencilerinin ilk kadim mührü yanlışlıkla kazmalarla kırdığını gizleyip suçu Büyücülere atıyor.",
+      "scarInteraction": {
+        "scarId": "deep_burn",
+        "effectSummary": "Derin Yanık Kalıcı İzi varsa saygı duyar; +25 Altın, Kızıl Şifa İksiri ve +2 kalıcı ocak hasarı verir."
+      },
+      "nodeIds": [
+        "mines_entry",
+        "mines_brokk_respect",
+        "mines_broken_seal"
+      ]
+    },
+    {
+      "id": "npc_lyra",
+      "name": "Başarşivist Lyra",
+      "role": "Yıldızgözü Büyücü Konseyi Arşivisti",
+      "factionId": "mages",
+      "locationId": "tower",
+      "goal": "Kadim Zayıflık [6] bilgisini pazarlık kozu olarak kullanmak.",
+      "hiddenAgenda": "Vaelgor’u öldürmek değil, zincirleyip kulenin sönmekte olan büyü kaynağına bağlamak istiyor.",
+      "scarInteraction": null,
+      "nodeIds": [
+        "tower_entry",
+        "tower_lyra_exposed",
+        "tower_ritual_done",
+        "tower_combat_win"
+      ]
+    },
+    {
+      "id": "npc_mirel",
+      "name": "Çırak Mirel",
+      "role": "Yıldızgözü Kaçağı",
+      "factionId": "mages",
+      "locationId": "forest",
+      "goal": "Lyra’nın zincirleme planını kanıtlayan yanmış parşömeni kurtarmak.",
+      "hiddenAgenda": "Kurtarıldığında (saved_apprentice) Ejderha’nın Uyanışı 6/8+ olunca Altın Kadeh Hanı’nda yardıma gelir.",
+      "scarInteraction": null,
+      "nodeIds": [
+        "forest_entry",
+        "forest_rescue_win",
+        "forest_combat_win",
+        "tavern_apprentice_echo"
+      ]
+    },
+    {
+      "id": "npc_vaelgor",
+      "name": "Külkanat Vaelgor",
+      "role": "Kızıl Zindanın Kadim Ejderhası",
+      "factionId": "",
+      "locationId": "lair",
+      "goal": "Yüzyıllık antlaşmayı bozan üç fraksiyondan hesap sormak.",
+      "hiddenAgenda": "Kadim Zayıflık 6/6 dolduğunda veya 2+ kanıtla gelindiğinde üç fraksiyonun ihanetini açığa vurur.",
+      "scarInteraction": null,
+      "nodeIds": [
+        "lair_entry",
+        "lair_vaelgor_truth",
+        "lair_rage"
+      ]
+    }
+  ],
+  "storyFlags": [
+    {
+      "id": "saved_apprentice",
+      "title": "Kurtarılan Büyücü Çırağı",
+      "region": "Fısıldayan Orman",
+      "summary": "Ormandan kurtardığın kaçak çırak sana borçlu; tehlike büyüdüğünde Altın Kadeh Hanı’nda desteğe gelecek.",
+      "isEvidence": false
+    },
+    {
+      "id": "clue_council_parchment",
+      "title": "Yanmış Konsey Parşömeni",
+      "region": "Fısıldayan Orman",
+      "summary": "Büyücü Konseyi’nin ejderhayı öldürmek değil, zincirleyip kulenin sönmekte olan kaynağına bağlamak istediğini kanıtlıyor.",
+      "isEvidence": true
+    },
+    {
+      "id": "clue_broken_seal",
+      "title": "Kırılmış Kadim Mühür Taşı",
+      "region": "Demirçekiç Madenleri",
+      "summary": "Mühür taşındaki taze cüce kazması izleri, Külkanat Vaelgor’u aslında Brokk’un madencilerinin uyandırdığını gösteriyor.",
+      "isEvidence": true
+    },
+    {
+      "id": "clue_alaric_tribute",
+      "title": "Gizli Haraç ve Kurban Fermanı",
+      "region": "Altın Kadeh Hanı",
+      "summary": "Yüzbaşı Alaric’in sakladığı ferman: Eski barış antlaşması krallığın ejderhaya ağır vergi ve gizli bedel ödemesine dayanıyordu.",
+      "isEvidence": true
+    },
+    {
+      "id": "brokk_secret_kept",
+      "title": "Brokk’un Sırrı Saklandı",
+      "region": "Demirçekiç Madenleri",
+      "summary": "Başdemirci Brokk’un hatasını örtbas ettin; karşılığında Kızıl Zindan’a inen gizli alt tüneli ve ejderha delen ocak desteğini kazandın.",
+      "isEvidence": false
+    },
+    {
+      "id": "brokk_exposed",
+      "title": "Brokk’un İhaneti İfşa Edildi",
+      "region": "Demirçekiç Madenleri",
+      "summary": "Mührü cüce kazmalarının kırdığını halka duyurdun; Cüce Loncası öfkelendi ancak Halk & Krallık gerçeğe saygı duydu.",
+      "isEvidence": false
+    }
+  ],
+  "endings": [
+    {
+      "nodeId": "ending_slayer",
+      "endingType": "slayer",
+      "title": "SON I — Kızıl Şafak: Ejderha Avcısı",
+      "endingTitle": "Efsanevi Ejderha Avcısı",
+      "endingSummary": "Külkanat Vaelgor’u (kadim kayıtlarda Ignisrax) Kızıl Zindan’ın kalbinde yenerek diyarı alev tehdidinden kurtardın. Yalanların ve küllerin arasından kırılmaz çeliğinle yükselen adın yüzyıllar boyu anılacak.",
+      "eventId": "TRIGGER_RED_DAWN_ENDING"
+    },
+    {
+      "nodeId": "ending_pact",
+      "endingType": "pact",
+      "title": "SON II — Sessiz Antlaşma",
+      "endingTitle": "Diyarın Barış Elçisi",
+      "endingSummary": "Kılıç yerine gerçeği ve diplomasiyi seçtin. Külkanat Vaelgor ile Krallık, Cüce Loncası ve Yıldızgözü Konseyi arasında gizli haraçlardan arınmış yeni bir barış çağı başlattın.",
+      "eventId": "TRIGGER_SILENT_PACT_ENDING"
+    },
+    {
+      "nodeId": "ending_crown",
+      "endingType": "crown",
+      "title": "SON III — Küllerin Efendisi: Mühürlü Taç",
+      "endingTitle": "Kızıl Zindanın Yeni Hükümdarı",
+      "endingSummary": "Yasak rünü kusursuzca okuyarak Külkanat Vaelgor’un (Ignisrax) kadim ateşini kendi iradene bağladın. Artık ne konsey ne krallık — diyarın kaderi senin avuçlarında.",
+      "eventId": "TRIGGER_LORD_OF_ASHES_ENDING"
+    },
+    {
+      "nodeId": "ending_fallen",
+      "endingType": "fallen",
+      "title": "SON IV — Zindanda Düşüş",
+      "endingTitle": "Küller Arasında Kalan Kahraman",
+      "endingSummary": "Zindan acımasızdı ve zarlar bu kez senin yanında durmadı. Ancak ortaya çıkardığın izler ve bıraktığın yankılar yeni bir kahramana yol gösterecek.",
+      "eventId": "TRIGGER_FALLEN_ENDING"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tavern_intro",
+      "locationId": "tavern",
+      "speaker": "Yüzbaşı Alaric",
+      "speakerRole": "Halk & Krallık Muhafız Komutanı",
+      "title": "Kül Kokan Gece",
+      "paragraphs": [
+        "Kuzeydeki Kızıl Zindan’dan yükselen kor parıltısı yağmur bulutlarını pas rengine boyamış. Altın Kadeh Hanı’nda çelik omuzluklu Yüzbaşı Alaric, masaya çaktığı haritanın başında sertçe sana dönüyor: “Külkanat Vaelgor uyanıyor; üç fraksiyonun da eli kolu bağlı, bu gece ya gerçeği buluruz ya da şehir yanar.”",
+        "Arka masada kolu sargılı bir madenci hırıltıyla fısıldıyor: “Yıldızgözü’nden kaçan bir büyücü çırağı elinde yanmış bir parşömenle Fısıldayan Orman’a sığındı — peşinde haydutlar var.”",
+        "Önünde üç bölgeye uzanan kanlı bir gizem duruyor: Kimi dinleyecek, ilk hangi izi süreceksin?"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "intro_accept_alaric",
+          "text": "Yüzbaşı Alaric’in görevini kabul et ve üç bölgenin yollarını haritana işaretle.",
+          "hint": "Fısıldayan Orman, Demirçekiç Madenleri ve Yıldızgözü Kulesi istediğin sırayla açılır.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 15,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "heard_rumors"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "forest",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "intro_paranoia_alaric",
+          "text": "[Paranoya İzi — Zarsız] Alaric’in ceketinin içindeki kan mühürlü fermanı anında fark et ve yüzüne vur!",
+          "hint": "Paranoya Kalıcı İzi sayesinde d20 atmadan gizli haraç kanıtını ele geçirirsin.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "clue_alaric_tribute",
+            "requireScar": "paranoia",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_alaric_truth",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 30,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "heard_rumors"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_alaric_tribute"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "forest",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "intro_probe_alaric",
+          "text": "Alaric’in gözlerindeki tereddüdü oku: Eski antlaşmada halktan ne gizliyor?",
+          "hint": "",
+          "check": {
+            "stat": "wis",
+            "skillLabel": "Sezgi",
+            "dc": 14
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_alaric_truth",
+            "failNodeId": "tavern_hub",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 25,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "heard_rumors"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_alaric_tribute"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "forest",
+            "fullRest": false
+          },
+          "failEffect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "heard_rumors"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "forest",
+            "fullRest": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "tavern_alaric_truth",
+      "locationId": "tavern",
+      "speaker": "Yüzbaşı Alaric",
+      "speakerRole": "Halk & Krallık Muhafız Komutanı",
+      "title": "Saklanan Haraç Fermanı",
+      "paragraphs": [
+        "Alaric’in çenesi kilitleniyor; elini masadaki mühürlü kâğıdın üzerinden ağır ağır çekiyor. “Yüzyıl önceki barış bedelsiz değildi gezgin,” diye fısıldıyor. “Krallık her on yılda bir ağır altın haracı ve seçilmiş gözcüleri Kızıl Zindan’a sessizce yolladı — halk bunu bilirse şehir içten çöker.”",
+        "Yaralı madenci kapıdan başını uzatıp ormandaki kaçak çırağı hatırlatıyor; gerçek artık senin elinde ama bu sır krallığı da yakabilir."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "alaric_truth_back",
+          "text": "Kanıtı not al (Gizli Haraç Fermanı) ve han salonuna dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_alaric_tribute"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 1,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "mines",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tavern_hub",
+      "locationId": "tavern",
+      "speaker": "Altın Kadeh Hanı",
+      "speakerRole": "",
+      "title": "Kül Altındaki Sığınak",
+      "paragraphs": [
+        "Şömine közleri çıtırdarken Yüzbaşı Alaric kuzey kapısını kolluyor, yaralı madenci ise masada ormandaki kaçak çırağın adını sayıklıyor. Han hâlâ yaralarını sarabileceğin ve kanıtlarını tartabileceğin tek güvenli çatı.",
+        "Diyar giderek ısınırken hangi bölgenin sırrını deşeceksin?"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "tavern_apprentice_echo_choice",
+          "text": "[Seçimin Yankısı] Kurtardığın Büyücü Çırağı nefes nefese han kapısında belirdi — yanına git!",
+          "hint": "Ejderha’nın Uyanışı 6/8+ aşamasına ulaştığı için çırak sana ücretsiz destek getirdi.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "apprentice_echo_claimed",
+            "requireClue": "saved_apprentice",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 6,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_apprentice_echo",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        },
+        {
+          "id": "tavern_press_alaric_paranoia",
+          "text": "[Paranoya İzi — Zarsız] Yüzbaşı Alaric’in sakladığı eski antlaşma fermanını sorgula.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "clue_alaric_tribute",
+            "requireScar": "paranoia",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_alaric_truth",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 25,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_alaric_tribute"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tavern_press_alaric_check",
+          "text": "Yüzbaşı Alaric’i köşeye sıkıştır: Eski barış antlaşmasının gizli bedelini öğren.",
+          "hint": "",
+          "check": {
+            "stat": "cha",
+            "skillLabel": "Sorgulama",
+            "dc": 14
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "clue_alaric_tribute",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_alaric_truth",
+            "failNodeId": "tavern_hub",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 20,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_alaric_tribute"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tavern_rest",
+          "text": "Üst katta dinlen (10 Altın — Can ve Mana dolar; Ejderha’nın Uyanışı +1).",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 10,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_rested",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": -10,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": true
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tavern_go_forest",
+          "text": "Fısıldayan Orman’a in — kaçak büyücü çırağının izini sür.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "forest_done",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "forest_entry",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "forest",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tavern_go_mines",
+          "text": "Demirçekiç Madenleri’ne yürü — Başdemirci Brokk ile yüzleş.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "mines_done",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "mines_entry",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "mines",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tavern_go_tower",
+          "text": "Yıldızgözü Kulesi’ne tırman — Başarşivist Lyra’nın kapısını çal.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "tower_done",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tower_entry",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "tower",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tavern_go_lair",
+          "text": "Kızıl Zindan’a in ve Külkanat Vaelgor ile yüzleş (Final).",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "lair_unlocked",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "lair_entry",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tavern_apprentice_echo",
+      "locationId": "tavern",
+      "speaker": "Çırak Mirel",
+      "speakerRole": "Kurtarılan Yıldızgözü Kaçağı",
+      "title": "Küller İçinden Gelen Borç",
+      "paragraphs": [
+        "Ormanda kurtardığın çırak Mirel, pelerini kurum içinde han kapısından içeri dalıyor. “Gökyüzü kızıla döndü; Vaelgor neredeyse tamamen uyandı!” diyor soluk soluğa. “Hayatımı kurtardın — sana ya sakladığım şifa iksirini verebilirim ya da Lyra’nın arşivinden kopardığım son zayıflık notunu okuyabilirim.”",
+        "Zaman daralıyor; çırağın getirdiği yardımdan hangisini seçeceksin?"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "echo_take_potion",
+          "text": "Ücretsiz Kızıl Şifa İksiri al ve yaralarına hazır ol.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 20,
+            "addItemIds": [
+              "healing_potion"
+            ],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [
+              "apprentice_echo_claimed"
+            ],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "echo_take_weakness",
+          "text": "Kadim Zayıflık notunu dinle (Kadim Zayıflık Saati +1 ilerler).",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 25,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [
+              "apprentice_echo_claimed"
+            ],
+            "addClues": [],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 1
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tavern_rested",
+      "locationId": "tavern",
+      "speaker": "Anlatıcı",
+      "speakerRole": "",
+      "title": "Kısa Bir Soluk",
+      "paragraphs": [
+        "Sert bir uyku ve sıcak bir çorba bedenini topladı; Can ve Mana tazelendi. Ancak pencerenin dışındaki kızıl parıltı dün geceden biraz daha parlak."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "rest_back",
+          "text": "Han salonuna in.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "forest_entry",
+      "locationId": "forest",
+      "speaker": "Anlatıcı",
+      "speakerRole": "",
+      "title": "Yanmış Kamp ve Zehirli Çelik",
+      "paragraphs": [
+        "Sisli çamların arasında devrilmiş bir kervan ve sönmemiş bir kamp ateşi buluyorsun. Kızıl Bıçak Varek ve haydutları, göğsünde kenarları yanmış rünlü bir parşömen saklayan genç büyücü çırağını köşeye sıkıştırmış.",
+        "Varek zehirli hançerini çırağın boğazına dayadı: “Parşömeni ve altını ver, yoksa bu orman ikinize de mezar olur!”"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "forest_diplomacy",
+          "text": "Öne çık: Vaelgor uyanırsa yağmalayacak yol kalmayacağını söyleyip Varek’i durdur.",
+          "hint": "",
+          "check": {
+            "stat": "cha",
+            "skillLabel": "İkna",
+            "dc": 13
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "forest_rescue_win",
+            "failNodeId": "forest_ambush_fail",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "bandit_captain",
+            "failCombatVictoryNodeId": "forest_combat_win"
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 30,
+            "xpDelta": 65,
+            "addItemIds": [
+              "merchant_signet"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "forest_done",
+              "varek_spared",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "saved_apprentice",
+              "clue_council_parchment"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 2,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "tower",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "forest_stealth",
+          "text": "Sisten süzülüp çırağı çekip al ve yanmış parşömeni haydutların elinden kap.",
+          "hint": "",
+          "check": {
+            "stat": "dex",
+            "skillLabel": "Gizlilik",
+            "dc": 13
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "forest_rescue_win",
+            "failNodeId": "forest_ambush_fail",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "bandit_captain",
+            "failCombatVictoryNodeId": "forest_combat_win"
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 40,
+            "xpDelta": 65,
+            "addItemIds": [
+              "merchant_signet"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "forest_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "saved_apprentice",
+              "clue_council_parchment"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 2,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "tower",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "forest_attack",
+          "text": "Silahını çek ve Kızıl Bıçak Varek’e doğrudan saldır!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "bandit_captain",
+            "combatVictoryNodeId": "forest_combat_win",
+            "combatParleyNodeId": "forest_rescue_win",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "forest_rescue_win",
+      "locationId": "forest",
+      "speaker": "Çırak Mirel",
+      "speakerRole": "Yıldızgözü Kaçağı",
+      "title": "Yanmış Konsey Parşömeni",
+      "paragraphs": [
+        "Kurtardığın çırak titreyen ellerle yanmış parşömeni sana uzatıyor: “Başarşivist Lyra herkese yalan söylüyor! Konsey, Vaelgor’u öldürmek değil — zincirleyip kulenin sönmekte olan büyü kaynağına bağlamak istiyor!”",
+        "Mirel gölgelere karışmadan önce söz veriyor: “Ejderha’nın uyanışı kritik eşiğe ulaşırsa Altın Kadeh Hanı’nda seni bulacağım.”"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "frw_done",
+          "text": "Yanmış Parşömeni sakla ve Altın Kadeh Hanı’na dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "forest_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "saved_apprentice",
+              "clue_council_parchment"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "mines",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "forest_ambush_fail",
+      "locationId": "forest",
+      "speaker": "Kızıl Bıçak Varek",
+      "speakerRole": "",
+      "title": "Çelikler Çekildi",
+      "paragraphs": [
+        "Girişimin boşa çıktı — Varek alayla gülerek zehirli bıçağını savurdu ve üzerine atıldı!"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "faf_fight",
+          "text": "Savunmaya geç ve Varek’le çarpış!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "bandit_captain",
+            "combatVictoryNodeId": "forest_combat_win",
+            "combatParleyNodeId": "forest_rescue_win",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "forest_combat_win",
+      "locationId": "forest",
+      "speaker": "Çırak Mirel",
+      "speakerRole": "Yıldızgözü Kaçağı",
+      "title": "Kurtarılan Tanık",
+      "paragraphs": [
+        "Varek diz çöküp silahını bırakınca haydutlar sise karışıyor. Çırak Mirel yanmış parşömeni eline tutuşturuyor: “Bu, Başarşivist Lyra’nın ejderhayı zincirleme planının kanıtı — Kule’ye giderken sakın ona güvenme!”",
+        "Kervan mührünü ve kanıtı aldın; tehlike büyüdüğünde Mirel’in borcunu ödeyeceği kesin."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "fcw_next",
+          "text": "Kanıtla birlikte Altın Kadeh Hanı’na dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [
+              "merchant_signet"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "forest_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "saved_apprentice",
+              "clue_council_parchment"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 2,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "tower",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "mines_entry",
+      "locationId": "mines",
+      "speaker": "Başdemirci Brokk",
+      "speakerRole": "Demirçekiç Cüce Loncası",
+      "title": "Sönmüş Ocaklar ve Kırık Yemin",
+      "paragraphs": [
+        "Demirçekiç’in kara taş kapılarında ocaklar sönmüş, hava kükürt kokuyor. Başdemirci Brokk ağır çekicini yere vurup gürlüyor: “Büyücüler rünleriyle ejderhayı uyandırdı, derin galeri de Taşkabuk Trolü’ne kaldı — canavarı temizle ki ocaklar yeniden yansın!”",
+        "Ancak Brokk’un bakışları tünelin derinindeki yıkık mahzenden kaçıyor; aşağıda sakladığı bir gerçek var."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "mines_deep_burn_respect",
+          "text": "[Derin Yanık İzi] Yanık yaranı göster: “Ejderha ateşini benden iyi bilen yok Brokk, gerçeği konuş.”",
+          "hint": "Derin Yanık Kalıcı İzi Brokk’un saygısını kazanır: ekstra bilgi, +25 Altın, Şifa İksiri ve +2 ocak hasarı.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "brokk_burn_respect",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "deep_burn",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "mines_brokk_respect",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 25,
+            "xpDelta": 25,
+            "addItemIds": [
+              "healing_potion"
+            ],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [
+              "brokk_burn_respect"
+            ],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 2,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "mines_lore",
+          "text": "Eski cüce havalandırma rünlerini okuyup Trol’ü aşarak mahzene sız.",
+          "hint": "",
+          "check": {
+            "stat": "int",
+            "skillLabel": "Tarih & Mimari",
+            "dc": 14
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "mines_broken_seal",
+            "failNodeId": "mines_troll_confront",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 35,
+            "xpDelta": 70,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_broken_seal"
+            ],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 1
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "mines_fight_direct",
+          "text": "Derin tünele in ve Taşkabuk Mağara Trolü ile doğrudan çarpış!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "cave_troll",
+            "combatVictoryNodeId": "mines_broken_seal",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "mines_brokk_respect",
+      "locationId": "mines",
+      "speaker": "Başdemirci Brokk",
+      "speakerRole": "Demirçekiç Cüce Loncası",
+      "title": "Közden Gelen Saygı",
+      "paragraphs": [
+        "Brokk’un bakışları tenindeki derin yanık izine takılınca sertliği bir anlığına çözülüyor. “O iz ejderha korunun mührüdür,” diyor başını eğerek. “Sana boş laf etmeyeceğim: Derin mahzene in, orada kendi gözlerinle ne bulacağını gör — şu iksiri ve ocak yağıyla bilenen çelik payını da yanına al.”",
+        "Cüce ustasının saygısını kazandın (+2 kalıcı savaş hasarı); şimdi derin galerideki sırrı açığa çıkarabilirsin."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "mbr_sneak",
+          "text": "Brokk’un tarif ettiği yan geçitten mahzene in.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "mines_broken_seal",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_broken_seal"
+            ],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 1
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "mines_troll_confront",
+      "locationId": "mines",
+      "speaker": "Taşkabuk Mağara Trolü",
+      "speakerRole": "",
+      "title": "Tünel Sarsıntısı",
+      "paragraphs": [
+        "Geçit taşları gürültüyle kaydı! Taşkabuk Trolü kaya gürzünü savurarak derin galerinin ağzını kesti."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "mtc_fight",
+          "text": "Trol ile çarpış!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "cave_troll",
+            "combatVictoryNodeId": "mines_broken_seal",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "mines_broken_seal",
+      "locationId": "mines",
+      "speaker": "Anlatıcı",
+      "speakerRole": "",
+      "title": "Kazma İzli Kadim Mühür",
+      "paragraphs": [
+        "Mahzenin ortasında ikiye bölünmüş **Kadim Mühür Taşı** yatıyor — ancak kırık kenarlarda büyü yanığı değil, taze Demirçekiç kazması izleri var! Brokk’un madencileri yeni damar ararken Vaelgor’u tutan ilk mührü yanlışlıkla kırmış.",
+        "Yüzeye çıktığında Başdemirci Brokk yüzü kireç gibi karşında dikiliyor: “Söyle yabancı — bunu aramızda mı tutacaksın, yoksa cüceleri şehrin önüne mi atacaksın?”"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "brokk_keep_secret",
+          "text": "Sırrı Tut: “Hatanı saklarım Brokk — karşılığında Kızıl Zindan’a inen gizli tüneli ve ejderha delen çeliği ver.”",
+          "hint": "Cüce Loncası +3, Demirçekiç Rün Kılıcı, +2 ejderha delen hasar ve Kızıl Zindan gizli alt tüneli açılır.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 75,
+            "addItemIds": [
+              "dwarven_oathstone",
+              "dwarven_runeblade"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "mines_done",
+              "lair_unlocked",
+              "brokk_secret_tunnel"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_broken_seal",
+              "brokk_secret_kept"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 3,
+              "mages": 0
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "brokk_expose_lie",
+          "text": "İfşa Et: “Yalanın bedelini büyücüler değil sen ödeyeceksin — gerçeği Yüzbaşı Alaric’e ve halka bildireceğim!”",
+          "hint": "Cüce Loncası -2, Halk & Krallık +3; Cüce Yemin Taşı’nı alıp mahzenden ayrılırsın.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 75,
+            "addItemIds": [
+              "dwarven_oathstone"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "mines_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [
+              "clue_broken_seal",
+              "brokk_exposed"
+            ],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 3,
+              "dwarves": -2,
+              "mages": 0
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tower_entry",
+      "locationId": "tower",
+      "speaker": "Başarşivist Lyra",
+      "speakerRole": "Yıldızgözü Büyücü Konseyi",
+      "title": "Sönen Çekirdek ve Yasak Arşiv",
+      "paragraphs": [
+        "Yıldızgözü Kulesi’nin safir kubbesi titreşerek sönüyor; duvarlardaki rünler çatlamış. Başarşivist Lyra soğuk bir sakinlikle arşiv masasına eğiliyor: “Vaelgor’un zayıflığını açığa çıkaracak kadim ritüeli elimde tutuyorum, fakat bedelsiz bilgi yoktur.”",
+        "Kütüphanenin gölgesinde kontrolden çıkmış Rün Golemi kıpırdanırken Lyra gözlerini kısıyor: “Ya diğer fraksiyonların sırlarını bana verirsin, ya kanını ya da kaderinden bir parçayı masaya koyarsın.”"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "tower_expose_lyra",
+          "text": "[Kanıt: Yanmış Parşömen] Parşömeni kürsüye çarp: “Ejderhayı öldürmeyeceksin Lyra — onu kuleye zincirleyeceksin!”",
+          "hint": "Ormandaki kanıt sayesinde kimseye ihanet etmeden Ejderha Mührü ve Kadim Zayıflık +2 alırsın.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "clue_council_parchment",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tower_lyra_exposed",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 85,
+            "addItemIds": [
+              "dragon_seal"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "tower_done",
+              "lair_unlocked",
+              "lyra_exposed"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 2
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 1,
+              "dwarves": 0,
+              "mages": 1
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tower_ritual_betray",
+          "text": "İhanet Bedeli: Krallık ve Cücelerin antlaşma sırlarını Lyra’ya ver (Kadim Zayıflık +2, Büyücü +3, Halk -2, Cüce -2).",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tower_ritual_done",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 75,
+            "addItemIds": [
+              "dragon_seal"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "tower_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 2
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": -2,
+              "dwarves": -2,
+              "mages": 3
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tower_ritual_blood",
+          "text": "Kan Bedeli: Rün çemberini kendi canınla besle (-8 Can → Kadim Zayıflık +2 ve Ejderha Mührü).",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tower_ritual_done",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": -8,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 80,
+            "addItemIds": [
+              "dragon_seal"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "tower_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 2
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 2
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tower_ritual_foresight",
+          "text": "Öngörü Bedeli: Havuzundan 1 Öngörü Zarını feda et (Kadim Zayıflık +2 ve Ejderha Mührü).",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": true,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tower_ritual_done",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 80,
+            "addItemIds": [
+              "dragon_seal"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "tower_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 2
+            },
+            "spendForesightDie": true,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 2
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "tower_fight",
+          "text": "Lyra’nın şartlarını reddet ve muhafız Rün Golemi’ni kırıp mührü zorla al!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "arcane_golem",
+            "combatVictoryNodeId": "tower_combat_win",
+            "combatParleyNodeId": "tower_ritual_done",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tower_lyra_exposed",
+      "locationId": "tower",
+      "speaker": "Başarşivist Lyra",
+      "speakerRole": "Yıldızgözü Büyücü Konseyi",
+      "title": "Maskesi Düşen Arşivist",
+      "paragraphs": [
+        "Yanmış parşömeni görünce Lyra’nın buz gibi yüzü geriliyor. “Kule sönüyor gezgin!” diye fısıldıyor dişlerinin arasından. “Vaelgor’un ateşini bağlamazsak Yıldızgözü on yıl içinde çöker — ama kanıt elindeyken seni durduramam. Al Ejderha Mührü’nü ve zayıflık kayıtlarını, kaderi kendin çiz.”",
+        "İhanete bulaşmadan hem mührü hem de Kadim Zayıflık bilgisini (+2) aldın."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "tle_back",
+          "text": "Ejderha Mührü ile Altın Kadeh Hanı’na dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tower_ritual_done",
+      "locationId": "tower",
+      "speaker": "Başarşivist Lyra",
+      "speakerRole": "Yıldızgözü Büyücü Konseyi",
+      "title": "Mührün Ağırlığı",
+      "paragraphs": [
+        "Mavi rünler kütüphane tavanında dönerek Vaelgor’un zayıf pullarını gösteren kadim şemayı zihnine kazıyor. Lyra soğuk bir baş selamıyla **Yıldızgözü Ejderha Mührü**’nü teslim ediyor.",
+        "“Bu tılsım ejderhayı hem barışa çağırır hem de zincire vurur — hangisini seçeceğin sana kalmış.”"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "trd_back",
+          "text": "Mührü kuşan ve Altın Kadeh Hanı’na dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [
+              "dragon_seal"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "tower_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": 0
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "tower_combat_win",
+      "locationId": "tower",
+      "speaker": "Başarşivist Lyra",
+      "speakerRole": "Yıldızgözü Büyücü Konseyi",
+      "title": "Kırılan Muhafız",
+      "paragraphs": [
+        "Rün Golemi parçalanıp safir tozuna dönünce Lyra geri adım atıyor ve mühür sandığını açıyor. “Güçle geldin, güçle al — ama Kızıl Zindan’da sadece çelik yetmeyecek.”",
+        "Ejderha Mührü ve kule kayıtları artık senin; Kızıl Zindan’a giden yol açıldı."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "tcb_back",
+          "text": "Mührü al ve hana dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [
+              "dragon_seal"
+            ],
+            "removeItemId": "",
+            "setFlags": [
+              "tower_done",
+              "lair_unlocked"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": {
+              "clockId": "clock_ancient_weakness",
+              "amount": 1
+            },
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 0,
+              "dwarves": 0,
+              "mages": -1
+            },
+            "unlockLocation": "lair",
+            "fullRest": false
+          },
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "lair_entry",
+      "locationId": "lair",
+      "speaker": "Külkanat Vaelgor",
+      "speakerRole": "Kızıl Zindanın Kadim Ejderhası",
+      "title": "Külkanat Vaelgor’un Tahtı",
+      "paragraphs": [
+        "Lav nehirlerinin kızıl ışığı bazalt sütunlara vururken devasa pullu gölge kanatlarını geriyor. Külkanat Vaelgor’un gözleri iki erimiş kor gibi üzerine kilitleniyor: “Yüzyıllık uykumdan uyandırıldım ölümlü — söyle, bana hangi yalancının kılıcı olarak geldin?”",
+        "Salon alev kokuyor; savaş başlamadan önce gerçeği masaya koyacak kanıtın yoksa çelikten başka söz geçmeyecek."
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "lair_confront_vaelgor",
+          "text": "[Gerçeği Ortaya Dök] Külkanat Vaelgor ile savaşmadan yüzleş: Üç fraksiyonun ihanetini konuş!",
+          "hint": "Kadim Zayıflık 6/6 dolduğu veya en az 2 kanıt topladığın için özel final yüzleşmesi açıldı.",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 2,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "lair_vaelgor_truth",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        },
+        {
+          "id": "lair_pact_relics",
+          "text": "Cüce Yemin Taşı’nı kaldır ve Kadim Barış Antlaşması’nı yenilemeyi teklif et.",
+          "hint": "",
+          "check": {
+            "stat": "cha",
+            "skillLabel": "Kadim Diplomasi",
+            "dc": 14
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "dwarven_oathstone",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "ending_pact",
+            "failNodeId": "lair_rage",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "game_ended"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 2,
+              "dwarves": 2,
+              "mages": 2
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "lair_seize_crown",
+          "text": "Yıldızgözü Ejderha Mührü’nün yasak rününü oku ve Vaelgor’un ateşini kendine bağla!",
+          "hint": "",
+          "check": {
+            "stat": "int",
+            "skillLabel": "Yasak Büyü",
+            "dc": 15
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "dragon_seal",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "ending_crown",
+            "failNodeId": "lair_rage",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "game_ended"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": -2,
+              "dwarves": 0,
+              "mages": 3
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "lair_fight_dragon",
+          "text": "“Yeminler küle döndü!” Silahını çek ve Külkanat Vaelgor ile savaş!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "dragon_ignisrax",
+            "combatVictoryNodeId": "ending_slayer",
+            "combatParleyNodeId": "ending_pact",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        },
+        {
+          "id": "lair_retreat",
+          "text": "Henüz hazır değilsin — sessizce geri çekilip hana dön.",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "tavern_hub",
+            "failNodeId": "",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "lair_vaelgor_truth",
+      "locationId": "lair",
+      "speaker": "Külkanat Vaelgor",
+      "speakerRole": "Kızıl Zindanın Kadim Ejderhası",
+      "title": "Kırılan Yüzyıllık Yemin",
+      "paragraphs": [
+        "Külkanat Vaelgor dev başını sana yaklaştırıp kül soluyor; sesinde öfke kadar acı bir alay var: “Demek gerçeği gördün ölümlü. Krallık haracı gizleyip halkını aldattı, Cüceler açgözlülükle ilk mührümü kazmalarla parçaladı, Büyücüler ise sönen kuleleri için beni zincire vurmaya kalktı!”",
+        "Ejderha kanatlarını indirip kor gibi gözlerini üzerine dikiyor: “Üçü de yemini bozdu. Şimdi son söz senin — beni kılıcınla mı devireceksin, yalanları silip adil bir barış mı kuracaksın, yoksa bu tacın yeni efendisi mi olacaksın?”"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "vaelgor_true_pact",
+          "text": "Sessiz Antlaşma: Üç fraksiyonun yalanlarını ifşa edip haracı kaldıran yeni bir barış yemini mühürle!",
+          "hint": "",
+          "check": {
+            "stat": "cha",
+            "skillLabel": "Gerçeğin Diplomasisi",
+            "dc": 12
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "ending_pact",
+            "failNodeId": "lair_rage",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "game_ended"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": 3,
+              "dwarves": 2,
+              "mages": 2
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "vaelgor_true_crown",
+          "text": "Küllerin Efendisi: Ejderha Mührü’yle Vaelgor’un ateşini kendine bağla ve yalan düzenini yık!",
+          "hint": "",
+          "check": {
+            "stat": "int",
+            "skillLabel": "Mühür Hâkimiyeti",
+            "dc": 13
+          },
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "dragon_seal",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "ending_crown",
+            "failNodeId": "lair_rage",
+            "startCombatEnemyId": "",
+            "combatVictoryNodeId": "",
+            "combatParleyNodeId": "",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": {
+            "hpDelta": 0,
+            "manaDelta": 0,
+            "goldDelta": 0,
+            "xpDelta": 0,
+            "addItemIds": [],
+            "removeItemId": "",
+            "setFlags": [
+              "game_ended"
+            ],
+            "setStoryFlags": [],
+            "addClues": [],
+            "advanceClock": null,
+            "spendForesightDie": false,
+            "reputation": {
+              "kingdom": -1,
+              "dwarves": 0,
+              "mages": 3
+            },
+            "unlockLocation": "",
+            "fullRest": false
+          },
+          "failEffect": null
+        },
+        {
+          "id": "vaelgor_true_slay",
+          "text": "Kızıl Şafak: “Kimse haklı değil — ne yalancılar ne de alevin!” Külkanat Vaelgor ile savaş!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "dragon_ignisrax",
+            "combatVictoryNodeId": "ending_slayer",
+            "combatParleyNodeId": "ending_pact",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "lair_rage",
+      "locationId": "lair",
+      "speaker": "Külkanat Vaelgor",
+      "speakerRole": "",
+      "title": "Ejderha’nın Gazabı",
+      "paragraphs": [
+        "Külkanat Vaelgor’un boğazında kızıl alev kabarıyor: “Ölümlü sözleri yine boş çıktı — kaderini ateş ve çelikle yaz!”",
+        "Devasa pençeler bazalt zemini parçalayarak üzerine iniyor; artık kaçış yok!"
+      ],
+      "endingType": "",
+      "endingTitle": "",
+      "endingSummary": "",
+      "choices": [
+        {
+          "id": "lr_fight",
+          "text": "Son çarpışmaya gir!",
+          "hint": "",
+          "check": null,
+          "conditions": {
+            "requireFlag": "",
+            "hideIfFlag": "",
+            "requireStoryFlag": "",
+            "hideIfStoryFlag": "",
+            "requireClue": "",
+            "hideIfClue": "",
+            "requireScar": "",
+            "requireMinClues": 0,
+            "requireAwakeningMin": 0,
+            "requireWeaknessFullOrMinClues": 0,
+            "requireUnusedForesightDie": false,
+            "requireItemId": "",
+            "requireGold": 0,
+            "requireReputation": null
+          },
+          "transitions": {
+            "nextNodeId": "",
+            "failNodeId": "",
+            "startCombatEnemyId": "dragon_ignisrax",
+            "combatVictoryNodeId": "ending_slayer",
+            "combatParleyNodeId": "ending_pact",
+            "failStartCombatEnemyId": "",
+            "failCombatVictoryNodeId": ""
+          },
+          "effect": null,
+          "failEffect": null
+        }
+      ]
+    },
+    {
+      "id": "ending_slayer",
+      "locationId": "lair",
+      "speaker": "",
+      "speakerRole": "",
+      "title": "SON I — Kızıl Şafak: Ejderha Avcısı",
+      "paragraphs": [
+        "Son darbenle Külkanat Vaelgor’un kızıl alevi sönüyor; bazalt salon derin bir sessizliğe bürünürken tavandaki yarıktan ilk sabah ışığı süzülüyor.",
+        "Üç fraksiyonun gizli hesapları sarsılırken senin adın Zindan’ı fetheden efsanevi Ejderha Avcısı olarak kroniklere kazınıyor."
+      ],
+      "endingType": "slayer",
+      "endingTitle": "Efsanevi Ejderha Avcısı",
+      "endingSummary": "Külkanat Vaelgor’u (kadim kayıtlarda Ignisrax) Kızıl Zindan’ın kalbinde yenerek diyarı alev tehdidinden kurtardın. Yalanların ve küllerin arasından kırılmaz çeliğinle yükselen adın yüzyıllar boyu anılacak.",
+      "choices": []
+    },
+    {
+      "id": "ending_pact",
+      "locationId": "lair",
+      "speaker": "",
+      "speakerRole": "",
+      "title": "SON II — Sessiz Antlaşma",
+      "paragraphs": [
+        "Külkanat Vaelgor dev başını eğiyor; mağarayı boğan öfke yerini kadim bir dinginliğe bırakıyor. “Yüzyıllar sonra ilk kez yalan taşımayan bir ölümlü gördüm. Yemin yenilenmiştir.”",
+        "Kızıl Zindan’dan tek damla kan dökmeden çıkıyorsun; diyar artık alevin değil, senin kurduğun dengenin gölgesinde nefes alacak."
+      ],
+      "endingType": "pact",
+      "endingTitle": "Diyarın Barış Elçisi",
+      "endingSummary": "Kılıç yerine gerçeği ve diplomasiyi seçtin. Külkanat Vaelgor ile Krallık, Cüce Loncası ve Yıldızgözü Konseyi arasında gizli haraçlardan arınmış yeni bir barış çağı başlattın.",
+      "choices": []
+    },
+    {
+      "id": "ending_crown",
+      "locationId": "lair",
+      "speaker": "",
+      "speakerRole": "",
+      "title": "SON III — Küllerin Efendisi: Mühürlü Taç",
+      "paragraphs": [
+        "Yıldızgözü Mührü safir ve kızıl ışıkla parlıyor; kadim rünler havada dönerek Vaelgor’un ateşini senin iradene bağlıyor. Ejderha diz çöküyor.",
+        "Başarşivist Lyra korkuyla karışık bir hayranlıkla eğilirken Kızıl Zindan artık senin yeni kalen oluyor."
+      ],
+      "endingType": "crown",
+      "endingTitle": "Kızıl Zindanın Yeni Hükümdarı",
+      "endingSummary": "Yasak rünü kusursuzca okuyarak Külkanat Vaelgor’un (Ignisrax) kadim ateşini kendi iradene bağladın. Artık ne konsey ne krallık — diyarın kaderi senin avuçlarında.",
+      "choices": []
+    },
+    {
+      "id": "ending_fallen",
+      "locationId": "lair",
+      "speaker": "",
+      "speakerRole": "",
+      "title": "SON IV — Zindanda Düşüş",
+      "paragraphs": [
+        "Gücün tükenirken silahın taş zemine düşüyor; uzaktan Altın Kadeh Hanı’nın sönmeye yüz tutmuş şöminesi zihninden geçiyor.",
+        "Bu kahramanın son satırı yazıldı — fakat Kızıl Zindan hâlâ orada ve yeni zarlarla kaderi değiştirecek yeni bir gezgini bekliyor."
+      ],
+      "endingType": "fallen",
+      "endingTitle": "Küller Arasında Kalan Kahraman",
+      "endingSummary": "Zindan acımasızdı ve zarlar bu kez senin yanında durmadı. Ancak ortaya çıkardığın izler ve bıraktığın yankılar yeni bir kahramana yol gösterecek.",
+      "choices": []
+    }
+  ]
+}

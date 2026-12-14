@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": "1.0.0",
+  "foresightRules": {
+    "poolSize": 3,
+    "dieSides": 6,
+    "refreshCycleTurns": 3,
+    "lockBreakHpCost": 3,
+    "poisonDamage": 3
+  },
+  "d20Rules": {
+    "fullSuccessThreshold": 15,
+    "partialSuccessThreshold": 10,
+    "stances": [
+      {
+        "id": "AGGRESSIVE",
+        "name": "Saldırgan",
+        "shortTag": "13+ Tam • +2 Hasar • ≤9: 1.5× Alınan Hasar",
+        "fullThreshold": 13,
+        "damageDelta": 2,
+        "failIncomingMultiplier": 1.5,
+        "preventsClockOnPartial": false,
+        "partialHpCost": 0,
+        "allowExtraPowerDamage": true,
+        "summary": "Tam Başarı 13+ olur, +2 hasar verirsin. Bedel: ≤9 başarısızlıkta 1.5× hasar alırsın."
+      },
+      {
+        "id": "BALANCED",
+        "name": "Dengeli",
+        "shortTag": "15+ Tam • Standart Hasar & Bedel",
+        "fullThreshold": 15,
+        "damageDelta": 0,
+        "failIncomingMultiplier": 1,
+        "preventsClockOnPartial": false,
+        "partialHpCost": 0,
+        "allowExtraPowerDamage": true,
+        "summary": "Standart 15+ Tam / 10–14 Bedelli / ≤9 Başarısızlık kuralları geçerlidir."
+      },
+      {
+        "id": "DEFENSIVE",
+        "name": "Savunmacı",
+        "shortTag": "10–14 Saat İlerlemez (-2 Can) • -2 Hasar • Ek Güç Kapalı",
+        "fullThreshold": 15,
+        "damageDelta": -2,
+        "failIncomingMultiplier": 1,
+        "preventsClockOnPartial": true,
+        "partialHpCost": 2,
+        "allowExtraPowerDamage": false,
+        "summary": "10–14 Bedelli Başarıda Tehdit Saati ilerlemez (yalnızca -2 Can). Bedel: -2 hasar, Öngörü Ek Güç kapalı."
+      }
+    ]
+  },
+  "classes": [
+    {
+      "id": "knight",
+      "name": "Şövalye",
+      "title": "Çelik Yeminli Muhafız",
+      "description": "Zırhı ve kılıcıyla ön safta duran, zorlu çarpışmalardan geri adım atmayan savaşçı.",
+      "roleNote": "Yüksek Can & Zırh • GÜÇ / DAY temelli",
+      "baseHp": 44,
+      "baseMana": 16,
+      "baseAc": 12,
+      "stats": {
+        "str": 14,
+        "dex": 10,
+        "con": 14,
+        "int": 10,
+        "wis": 11,
+        "cha": 11
+      },
+      "startingWeaponId": "steel_longsword",
+      "startingArmorId": "chainmail",
+      "startingGold": 35,
+      "defaultAbilityIds": [
+        "heavy_cleave",
+        "iron_bastion"
+      ],
+      "diceManipulations": [
+        {
+          "id": "warrior_boost_1",
+          "name": "Kanlı Zorlama (+1)",
+          "description": "Seçili Öngörü zarını +1 artırır (1–6 sınırında kalır), 2 Can harcar.",
+          "hpCost": 2,
+          "minDieValue": 1,
+          "maxDieValue": 5,
+          "eventId": "MANIP_WARRIOR_BOOST_1"
+        },
+        {
+          "id": "warrior_boost_2",
+          "name": "Kanlı Zorlama (+2)",
+          "description": "Seçili Öngörü zarını +2 artırır (maks 6), 4 Can harcar.",
+          "hpCost": 4,
+          "minDieValue": 1,
+          "maxDieValue": 5,
+          "eventId": "MANIP_WARRIOR_BOOST_2"
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Büyücü",
+      "title": "Yıldızgözü Arkanisti",
+      "description": "Kadim rünlerin ve element büyülerinin ustası. Sırları çözmede rakipsizdir.",
+      "roleNote": "Yüksek Mana & Büyü • ZEK / BİL temelli",
+      "baseHp": 32,
+      "baseMana": 30,
+      "baseAc": 10,
+      "stats": {
+        "str": 9,
+        "dex": 11,
+        "con": 10,
+        "int": 15,
+        "wis": 14,
+        "cha": 11
+      },
+      "startingWeaponId": "oak_staff",
+      "startingArmorId": "mage_robe",
+      "startingGold": 40,
+      "defaultAbilityIds": [
+        "fireball",
+        "arcane_ward"
+      ],
+      "diceManipulations": [
+        {
+          "id": "mage_combine",
+          "name": "İki Zarı Birleştir & Aşırı Yük",
+          "description": "İki Öngörü zarını birleştirir (maks 6). Toplam > 6 ise Aşırı Yük: -3 Can ve Tehdit Saati +1.",
+          "hpCost": 0,
+          "minDieValue": 1,
+          "maxDieValue": 6,
+          "eventId": "MANIP_MAGE_COMBINE"
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Gölge Hırsızı",
+      "title": "Sessiz İz Sürücü",
+      "description": "Kilit açan, tuzak sezen ve düşmanın zayıf anını kollayan çevik maceracı.",
+      "roleNote": "Kritik & Gizlilik • ÇEV / KAR temelli",
+      "baseHp": 36,
+      "baseMana": 20,
+      "baseAc": 11,
+      "stats": {
+        "str": 10,
+        "dex": 15,
+        "con": 11,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "startingWeaponId": "twin_daggers",
+      "startingArmorId": "leather_jerkin",
+      "startingGold": 45,
+      "defaultAbilityIds": [
+        "shadow_strike",
+        "smoke_veil"
+      ],
+      "diceManipulations": [
+        {
+          "id": "rogue_flip",
+          "name": "Zarı Ters Çevir (7 - zar)",
+          "description": "Seçili Öngörü zarını karşı yüzüne çevirir (1↔6, 2↔5, 3↔4).",
+          "hpCost": 0,
+          "minDieValue": 1,
+          "maxDieValue": 6,
+          "eventId": "MANIP_ROGUE_FLIP"
+        },
+        {
+          "id": "rogue_split",
+          "name": "Zarı İkiye Böl",
+          "description": "2–6 arası bir zarı iki geçerli d6 zarına böler (örn. 5 → 3 ve 2).",
+          "hpCost": 0,
+          "minDieValue": 2,
+          "maxDieValue": 6,
+          "eventId": "MANIP_ROGUE_SPLIT"
+        }
+      ]
+    },
+    {
+      "id": "bard",
+      "name": "Ozan",
+      "title": "Diplomat & Hikâyeci",
+      "description": "Sözleri kılıçtan keskin olan gezgin. Pazarlık, ikna ve kadim efsanelerin ustası.",
+      "roleNote": "Diyalog & İkna Ustası • KAR / BİL temelli",
+      "baseHp": 37,
+      "baseMana": 24,
+      "baseAc": 11,
+      "stats": {
+        "str": 10,
+        "dex": 12,
+        "con": 11,
+        "int": 12,
+        "wis": 13,
+        "cha": 15
+      },
+      "startingWeaponId": "silver_rapier",
+      "startingArmorId": "traveler_cloak",
+      "startingGold": 45,
+      "defaultAbilityIds": [
+        "cutting_chord",
+        "ballad_of_mending"
+      ],
+      "diceManipulations": [
+        {
+          "id": "rogue_flip",
+          "name": "Kader Çevirme (7 - zar)",
+          "description": "Seçili Öngörü zarını karşı yüzüne çevirir (1↔6, 2↔5, 3↔4).",
+          "hpCost": 0,
+          "minDieValue": 1,
+          "maxDieValue": 6,
+          "eventId": "MANIP_ROGUE_FLIP"
+        },
+        {
+          "id": "rogue_split",
+          "name": "Ritmi Böl",
+          "description": "2–6 arası bir zarı iki geçerli d6 zarına böler.",
+          "hpCost": 0,
+          "minDieValue": 2,
+          "maxDieValue": 6,
+          "eventId": "MANIP_ROGUE_SPLIT"
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Özel Gezgin",
+      "title": "Kendi Yolunu Çizen",
+      "description": "Hiçbir kalıba sığmayan serbest maceracı — istediğin silahı, zırhı ve yetenek ikilisini birleştir.",
+      "roleNote": "Tam Özgürlük • Dengeli Başlangıç (Büyülü Şövalye, Savaş Ozanı vb.)",
+      "baseHp": 38,
+      "baseMana": 24,
+      "baseAc": 11,
+      "stats": {
+        "str": 12,
+        "dex": 12,
+        "con": 12,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "startingWeaponId": "steel_longsword",
+      "startingArmorId": "leather_jerkin",
+      "startingGold": 45,
+      "defaultAbilityIds": [
+        "heavy_cleave",
+        "fireball"
+      ],
+      "diceManipulations": [
+        {
+          "id": "warrior_boost_1",
+          "name": "Kanlı Zorlama (+1)",
+          "description": "Seçili Öngörü zarını +1 artırır, 2 Can harcar.",
+          "hpCost": 2,
+          "minDieValue": 1,
+          "maxDieValue": 5,
+          "eventId": "MANIP_WARRIOR_BOOST_1"
+        },
+        {
+          "id": "rogue_flip",
+          "name": "Zarı Ters Çevir (7 - zar)",
+          "description": "Seçili Öngörü zarını karşı yüzüne çevirir.",
+          "hpCost": 0,
+          "minDieValue": 1,
+          "maxDieValue": 6,
+          "eventId": "MANIP_ROGUE_FLIP"
+        },
+        {
+          "id": "mage_combine",
+          "name": "İki Zarı Birleştir & Aşırı Yük",
+          "description": "İki Öngörü zarını birleştirir (>6 ise Aşırı Yük).",
+          "hpCost": 0,
+          "minDieValue": 1,
+          "maxDieValue": 6,
+          "eventId": "MANIP_MAGE_COMBINE"
+        }
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "heavy_cleave",
+      "name": "Ağır Kılıç Darbesi",
+      "school": "Savaş Sanatı",
+      "description": "Tüm gücünle savurarak 2d6 + GÜÇ + 3 hasar verir.",
+      "manaCost": 5,
+      "stat": "str",
+      "damageDice": {
+        "count": 2,
+        "sides": 6
+      },
+      "bonusDamage": 3,
+      "healAmount": 0,
+      "shieldTurns": 0,
+      "guaranteedHit": false
+    },
+    {
+      "id": "iron_bastion",
+      "name": "Demir Duruş",
+      "school": "Savunma",
+      "description": "2 tur boyunca Zırh Sınıfını +3 artırır ve 8 Can yeniler.",
+      "manaCost": 6,
+      "stat": "con",
+      "damageDice": null,
+      "bonusDamage": 0,
+      "healAmount": 8,
+      "shieldTurns": 2,
+      "guaranteedHit": false
+    },
+    {
+      "id": "fireball",
+      "name": "Ateş Topu",
+      "school": "Element Büyüsü",
+      "description": "Rün aleviyle ıskalamadan 2d8 + ZEK + 2 hasar verir.",
+      "manaCost": 8,
+      "stat": "int",
+      "damageDice": {
+        "count": 2,
+        "sides": 8
+      },
+      "bonusDamage": 2,
+      "healAmount": 0,
+      "shieldTurns": 0,
+      "guaranteedHit": true
+    },
+    {
+      "id": "arcane_ward",
+      "name": "Büyü Kalkanı",
+      "school": "Arkanik Koruma",
+      "description": "3 tur boyunca Zırh Sınıfını +3 yükseltir ve 6 Can tazeler.",
+      "manaCost": 6,
+      "stat": "wis",
+      "damageDice": null,
+      "bonusDamage": 0,
+      "healAmount": 6,
+      "shieldTurns": 3,
+      "guaranteedHit": false
+    },
+    {
+      "id": "shadow_strike",
+      "name": "Gölge Saplaması",
+      "school": "Gölge Tekniği",
+      "description": "Zayıf noktaya 2d6 + ÇEV + 4 delici hasar vurur.",
+      "manaCost": 5,
+      "stat": "dex",
+      "damageDice": {
+        "count": 2,
+        "sides": 6
+      },
+      "bonusDamage": 4,
+      "healAmount": 0,
+      "shieldTurns": 0,
+      "guaranteedHit": false
+    },
+    {
+      "id": "smoke_veil",
+      "name": "Sis Perdesi",
+      "school": "Kaçınma",
+      "description": "2 tur boyunca kaçınmanı (+3 ZS) artırır ve yaralarını sarar (+7 Can).",
+      "manaCost": 5,
+      "stat": "dex",
+      "damageDice": null,
+      "bonusDamage": 0,
+      "healAmount": 7,
+      "shieldTurns": 2,
+      "guaranteedHit": false
+    },
+    {
+      "id": "cutting_chord",
+      "name": "Yankı Nüktesi",
+      "school": "Ozan Sanatı",
+      "description": "Zihni sarsan sözlerle ıskalamadan 2d6 + KAR + 2 hasar verir.",
+      "manaCost": 6,
+      "stat": "cha",
+      "damageDice": {
+        "count": 2,
+        "sides": 6
+      },
+      "bonusDamage": 2,
+      "healAmount": 0,
+      "shieldTurns": 0,
+      "guaranteedHit": true
+    },
+    {
+      "id": "ballad_of_mending",
+      "name": "Şifa Ezgisi",
+      "school": "Şifa",
+      "description": "Kadim bir melodiyle 14 + KAR Can yeniler.",
+      "manaCost": 7,
+      "stat": "cha",
+      "damageDice": null,
+      "bonusDamage": 0,
+      "healAmount": 14,
+      "shieldTurns": 0,
+      "guaranteedHit": false
+    }
+  ],
+  "races": [
+    {
+      "id": "human",
+      "name": "İnsan",
+      "tagline": "Hırslı ve Uyumlu",
+      "description": "Diyarın dört bir yanında krallıklar kuran, her mesleğe hızla uyum sağlayan dengeli soy.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 1,
+        "int": 0,
+        "wis": 1,
+        "cha": 1
+      },
+      "bonusHp": 0,
+      "bonusMana": 0,
+      "bonusGold": 10,
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 0,
+        "mages": 0
+      },
+      "passiveNote": "+1 KAR, +1 DAY, +1 BİL • +10 Altın"
+    },
+    {
+      "id": "elf",
+      "name": "Yüksek Elf",
+      "tagline": "Keskin Duyu & Arkanik Miras",
+      "description": "Asırlık ormanların ve yıldız rünlerinin varisi. Çevikliği ve keskin gözleriyle tanınır.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 2,
+        "con": 0,
+        "int": 1,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusHp": 0,
+      "bonusMana": 6,
+      "bonusGold": 0,
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 0,
+        "mages": 1
+      },
+      "passiveNote": "+2 ÇEV, +1 ZEK • +6 Mana • Büyücü Konseyi +1"
+    },
+    {
+      "id": "dwarf",
+      "name": "Dağ Cücesi",
+      "tagline": "Demir İrade & Ocak Kanı",
+      "description": "Kaya gibi sağlam, yeminine sadık dağ ustaları. Demirçekiç loncasında doğuştan saygı görür.",
+      "statBonuses": {
+        "str": 1,
+        "dex": 0,
+        "con": 2,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusHp": 7,
+      "bonusMana": 0,
+      "bonusGold": 0,
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 2,
+        "mages": 0
+      },
+      "passiveNote": "+2 DAY, +1 GÜÇ • +7 Can • Cüce Loncası +2"
+    },
+    {
+      "id": "halforc",
+      "name": "Yarı-Ork",
+      "tagline": "Dizginlenemez Savaşçı",
+      "description": "Sınır boylarının sert rüzgârlarında büyümüş, fiziksel gücüyle rakiplerini ezen kahraman.",
+      "statBonuses": {
+        "str": 2,
+        "dex": 0,
+        "con": 1,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusHp": 5,
+      "bonusMana": 0,
+      "bonusGold": 0,
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 0,
+        "mages": 0
+      },
+      "passiveNote": "+2 GÜÇ, +1 DAY • +5 Can"
+    },
+    {
+      "id": "halfling",
+      "name": "Buçukluk",
+      "tagline": "Şanslı & Çevik Gezgin",
+      "description": "Küçük cüssesini kıvrak zekâsı, tatlı dili ve inanılmaz şansıyla telafi eden neşeli gezgin.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 2,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 1
+      },
+      "bonusHp": 0,
+      "bonusMana": 0,
+      "bonusGold": 20,
+      "startingRep": {
+        "kingdom": 1,
+        "dwarves": 0,
+        "mages": 0
+      },
+      "passiveNote": "+2 ÇEV, +1 KAR • +20 Altın • Halk +1"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "noble",
+      "name": "Sürgün Soylu",
+      "description": "Saray entrikalarından kaçmış eski bir hane varisi. Protokol, pazarlık ve hitabet bilir.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 2
+      },
+      "bonusGold": 30,
+      "bonusItemId": "",
+      "startingRep": {
+        "kingdom": 1,
+        "dwarves": 0,
+        "mages": 0
+      },
+      "benefitNote": "+2 KAR • +30 Altın • Halk & Krallık +1"
+    },
+    {
+      "id": "veteran",
+      "name": "Savaş Gazisi",
+      "description": "Kuzey sınırında nice çarpışma görmüş eski bir paralı asker. Soğukkanlı ve dirençlidir.",
+      "statBonuses": {
+        "str": 1,
+        "dex": 0,
+        "con": 1,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusGold": 0,
+      "bonusItemId": "healing_potion",
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 0,
+        "mages": 0
+      },
+      "benefitNote": "+1 GÜÇ, +1 DAY • +1 Şifa İksiri"
+    },
+    {
+      "id": "scholar",
+      "name": "Kule Kaçağı Akademisyen",
+      "description": "Yasak parşömenleri okuyup Yıldızgözü kütüphanesinden ayrılmış meraklı bilgin.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 2,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusGold": 0,
+      "bonusItemId": "mana_potion",
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 0,
+        "mages": 1
+      },
+      "benefitNote": "+2 ZEK • +1 Mana İksiri • Büyücü Konseyi +1"
+    },
+    {
+      "id": "smith",
+      "name": "Lonca Demircisi Çırağı",
+      "description": "Örs ve çekiç başında büyümüş, metalin ve kadim taşların dilinden anlayan zanaatkâr.",
+      "statBonuses": {
+        "str": 1,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 1,
+        "cha": 0
+      },
+      "bonusGold": 0,
+      "bonusItemId": "",
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 1,
+        "mages": 0
+      },
+      "benefitNote": "+1 GÜÇ, +1 BİL • Cüce Loncası +1"
+    },
+    {
+      "id": "urchin",
+      "name": "Sokak Kâşifi",
+      "description": "Liman hanlarında hayatta kalmış, gizli geçitleri ve insan niyetlerini anında okuyan gezgin.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 1,
+        "con": 0,
+        "int": 0,
+        "wis": 1,
+        "cha": 0
+      },
+      "bonusGold": 20,
+      "bonusItemId": "",
+      "startingRep": {
+        "kingdom": 0,
+        "dwarves": 0,
+        "mages": 0
+      },
+      "benefitNote": "+1 ÇEV, +1 BİL • +20 Altın"
+    }
+  ],
+  "traits": [
+    {
+      "id": "merciful",
+      "name": "Merhametli",
+      "description": "Kılıç çekmeden önce sözü dener; diyarın halkıyla kolay bağ kurar.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 1
+      },
+      "bonusHp": 0,
+      "bonusDamage": 0,
+      "effectNote": "+1 KAR • Diplomasi ve ikna zarlarında ek destek"
+    },
+    {
+      "id": "ruthless",
+      "name": "Acımasız",
+      "description": "Zayıf noktayı affetmez; savaşta her darbesi daha ağır iner.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusHp": 0,
+      "bonusDamage": 2,
+      "effectNote": "+2 Sabit Savaş Hasarı (tüm saldırı ve hasar yetenekleri)"
+    },
+    {
+      "id": "curious",
+      "name": "Meraklı",
+      "description": "Her rünü, fısıltıyı ve gizli kapıyı kurcalamadan duramaz.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 1,
+        "wis": 1,
+        "cha": 0
+      },
+      "bonusHp": 0,
+      "bonusDamage": 0,
+      "effectNote": "+1 ZEK, +1 BİL • Algı ve gizem kontrollerinde üstünlük"
+    },
+    {
+      "id": "bold",
+      "name": "Cesur",
+      "description": "Ejderha ateşinin karşısında bile dizleri titremez.",
+      "statBonuses": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "bonusHp": 6,
+      "bonusDamage": 0,
+      "effectNote": "+6 Maksimum Can"
+    }
+  ],
+  "items": [
+    {
+      "id": "steel_longsword",
+      "name": "Çelik Uzun Kılıç",
+      "type": "weapon",
+      "description": "Dengeli ve güvenilir klasik kılıç (1d8, +1 Saldırı).",
+      "price": 30,
+      "inShop": false,
+      "attackBonus": 1,
+      "damageDice": {
+        "count": 1,
+        "sides": 8
+      },
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "oak_staff",
+      "name": "Rünlü Meşe Asa",
+      "type": "weapon",
+      "description": "Büyü enerjisini odaklayan kadim meşe asası (1d6, +1 ZEK).",
+      "price": 30,
+      "inShop": false,
+      "attackBonus": 1,
+      "damageDice": {
+        "count": 1,
+        "sides": 6
+      },
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 1,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "twin_daggers",
+      "name": "İkiz Çelik Hançer",
+      "type": "weapon",
+      "description": "Hızlı ve keskin yakın dövüş hançerleri (1d6, +2 Saldırı, +1 ÇEV).",
+      "price": 30,
+      "inShop": false,
+      "attackBonus": 2,
+      "damageDice": {
+        "count": 1,
+        "sides": 6
+      },
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 1,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "silver_rapier",
+      "name": "Gümüş İnce Kılıç",
+      "type": "weapon",
+      "description": "Zarif düello kılıcı (1d8, +1 Saldırı, +1 KAR).",
+      "price": 32,
+      "inShop": false,
+      "attackBonus": 1,
+      "damageDice": {
+        "count": 1,
+        "sides": 8
+      },
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 1
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "dwarven_runeblade",
+      "name": "Demirçekiç Rün Kılıcı",
+      "type": "weapon",
+      "description": "Cüce ustalarının ejderha ateşinde dövdüğü efsanevi kılıç (+3 Saldırı, 2d6, +2 GÜÇ).",
+      "price": 110,
+      "inShop": true,
+      "attackBonus": 3,
+      "damageDice": {
+        "count": 2,
+        "sides": 6
+      },
+      "acBonus": 0,
+      "statBonus": {
+        "str": 2,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "starlight_staff",
+      "name": "Yıldızışığı Asası",
+      "type": "weapon",
+      "description": "Büyücü Konseyi tarafından kutsanmış arkanik asa (1d10, +2 ZEK, +1 BİL).",
+      "price": 110,
+      "inShop": true,
+      "attackBonus": 2,
+      "damageDice": {
+        "count": 1,
+        "sides": 10
+      },
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 2,
+        "wis": 1,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "chainmail",
+      "name": "Zincir Zırh",
+      "type": "armor",
+      "description": "Kılıç darbelerini sönümleyen sağlam demir örme zırh (+2 ZS).",
+      "price": 35,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 2,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "mage_robe",
+      "name": "Büyücü Cübbesi",
+      "type": "armor",
+      "description": "Hafif koruma rünleriyle dokunmuş kumaş (+1 ZS, +1 BİL).",
+      "price": 30,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 1,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 1,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "leather_jerkin",
+      "name": "Sert Deri Yelek",
+      "type": "armor",
+      "description": "Hareketi kısıtlamayan sessiz koruma (+1 ZS, +1 ÇEV).",
+      "price": 32,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 1,
+      "statBonus": {
+        "str": 0,
+        "dex": 1,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "traveler_cloak",
+      "name": "Kadife Ozan Pelerini",
+      "type": "armor",
+      "description": "Soylular arasında saygı uyandıran şık pelerin (+1 ZS, +1 KAR).",
+      "price": 32,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 1,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 1
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "dragonscale_plate",
+      "name": "Cüce Çelik Göğüslüğü",
+      "type": "armor",
+      "description": "Ağır darbelere ve ateşe dirençli dövme zırh (+4 ZS, +1 DAY).",
+      "price": 95,
+      "inShop": true,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 4,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 1,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "healing_potion",
+      "name": "Kızıl Şifa İksiri",
+      "type": "consumable",
+      "description": "İçildiğinde 22 Can yeniler.",
+      "price": 22,
+      "inShop": true,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 22,
+      "healMana": 0
+    },
+    {
+      "id": "mana_potion",
+      "name": "Safir Mana İksiri",
+      "type": "consumable",
+      "description": "İçildiğinde 18 Mana yeniler.",
+      "price": 20,
+      "inShop": true,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 18
+    },
+    {
+      "id": "merchant_signet",
+      "name": "Kayıp Kervan Mührü",
+      "type": "relic",
+      "description": "Halkın ve tüccarların güvenini kanıtlayan gümüş mühür (+1 KAR).",
+      "price": 0,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 0,
+        "cha": 1
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "dwarven_oathstone",
+      "name": "Cüce Yemin Taşı",
+      "type": "relic",
+      "description": "Eski Krallık ile Ejderha arasındaki kadim antlaşmanın cüce parçası (+1 DAY).",
+      "price": 0,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 1,
+        "int": 0,
+        "wis": 0,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    },
+    {
+      "id": "dragon_seal",
+      "name": "Yıldızgözü Ejderha Mührü",
+      "type": "relic",
+      "description": "Külkanat Vaelgor ile konuşabilen veya ateşini mühürleyebilen kadim tılsım (+1 ZEK, +1 BİL).",
+      "price": 0,
+      "inShop": false,
+      "attackBonus": 0,
+      "damageDice": null,
+      "acBonus": 0,
+      "statBonus": {
+        "str": 0,
+        "dex": 0,
+        "con": 0,
+        "int": 1,
+        "wis": 1,
+        "cha": 0
+      },
+      "healHp": 0,
+      "healMana": 0
+    }
+  ],
+  "shopItemIds": [
+    "healing_potion",
+    "mana_potion",
+    "dwarven_runeblade",
+    "starlight_staff",
+    "dragonscale_plate"
+  ],
+  "starterWeaponIds": [
+    "steel_longsword",
+    "oak_staff",
+    "twin_daggers",
+    "silver_rapier"
+  ],
+  "starterArmorIds": [
+    "chainmail",
+    "mage_robe",
+    "leather_jerkin",
+    "traveler_cloak"
+  ],
+  "enemies": [
+    {
+      "id": "bandit_captain",
+      "name": "Kızıl Bıçak Varek",
+      "title": "Orman Haydut Lideri",
+      "description": "Kervan yolunu haraca kesen kurnaz paralı asker. Zehirli hançeriyle Öngörü zarlarını zehirler.",
+      "maxHp": 34,
+      "ac": 12,
+      "attackBonus": 4,
+      "damageDice": {
+        "count": 1,
+        "sides": 6
+      },
+      "damageBonus": 2,
+      "xpReward": 55,
+      "goldReward": 38,
+      "lootItemId": "healing_potion",
+      "isBoss": false,
+      "canParley": true,
+      "parleyDc": 13,
+      "tactics": [
+        "POISON_DIE"
+      ],
+      "tacticLabel": "Zehirli Hançer: Havuzdaki bir Öngörü zarını zehirler (3 Can)",
+      "tacticClockId": ""
+    },
+    {
+      "id": "cave_troll",
+      "name": "Taşkabuk Mağara Trolü",
+      "title": "Maden Geçidi Canavarı",
+      "description": "Demirçekiç madeninin derin tünellerini sarsan trol. Ağır saldırı yerine Düşman Baskısı saatini hızlandırır.",
+      "maxHp": 52,
+      "ac": 13,
+      "attackBonus": 4,
+      "damageDice": {
+        "count": 1,
+        "sides": 6
+      },
+      "damageBonus": 1,
+      "xpReward": 75,
+      "goldReward": 48,
+      "lootItemId": "healing_potion",
+      "isBoss": false,
+      "canParley": false,
+      "parleyDc": 0,
+      "tactics": [
+        "CLOCK_ACCELERATOR"
+      ],
+      "tacticLabel": "Tünel Sarsıntısı: Her tur Düşman Baskısı Saatini +1 ilerletir",
+      "tacticClockId": "clock_enemy_reinforcement"
+    },
+    {
+      "id": "arcane_golem",
+      "name": "Kontrolden Çıkmış Rün Golemi",
+      "title": "Yıldızgözü Muhafızı",
+      "description": "Kuledeki kadim büyü bozulunca saldırganlaşan granit muhafız. En yüksek Öngörü zarını rün kilidine alır.",
+      "maxHp": 48,
+      "ac": 14,
+      "attackBonus": 5,
+      "damageDice": {
+        "count": 1,
+        "sides": 8
+      },
+      "damageBonus": 2,
+      "xpReward": 80,
+      "goldReward": 55,
+      "lootItemId": "mana_potion",
+      "isBoss": false,
+      "canParley": true,
+      "parleyDc": 14,
+      "tactics": [
+        "LOCK_HIGHEST_DIE"
+      ],
+      "tacticLabel": "Rün Kilidi: En yüksek Öngörü zarını 1 tur kilitler (3 Can ile kırılır)",
+      "tacticClockId": ""
+    },
+    {
+      "id": "dragon_ignisrax",
+      "name": "Külkanat Vaelgor",
+      "title": "Kızıl Zindanın Kadim Ejderhası",
+      "description": "Yüzyıllık yemini üç fraksiyonun ihanetiyle bozulmuş kızıl ejderha. En yüksek Öngörü zarını kilitler ve Uyanış Saatini hızlandırır.",
+      "maxHp": 88,
+      "ac": 15,
+      "attackBonus": 6,
+      "damageDice": {
+        "count": 1,
+        "sides": 8
+      },
+      "damageBonus": 3,
+      "xpReward": 200,
+      "goldReward": 250,
+      "lootItemId": "",
+      "isBoss": true,
+      "canParley": true,
+      "parleyDc": 17,
+      "tactics": [
+        "LOCK_HIGHEST_DIE",
+        "CLOCK_ACCELERATOR"
+      ],
+      "tacticLabel": "Külkanat Baskısı: En yüksek zarı 1 tur kilitler & Ejderha’nın Uyanışı +1",
+      "tacticClockId": "clock_dragon_awakening"
+    }
+  ]
+}
